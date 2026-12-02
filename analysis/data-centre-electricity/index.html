@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data centres, electricity and local decisions | Hamelberg AI</title><meta name="description" content="Compare eleven years of Irish electricity data and use Dutch planning records to check claims about a proposed data centre."><meta name="google-adsense-account" content="ca-pub-5706650912346516"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://hamelberg-ai.com/analysis/data-centre-electricity/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/content.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="wordmark" href="/">Hamelberg<span> AI</span></a><nav aria-label="Site navigation"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/guide/">Reading guide</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></div></header><main id="main" class="wrap">
+<p class="eyebrow">Infrastructure · Evidence guide · <time datetime="2026-12-02">2 December 2026</time></p>
+<h1>What can a community learn from a data centre’s electricity figures?</h1>
+<p class="intro">A planning meeting can turn on two claims that sound incompatible. A developer expects to cover annual electricity use with renewables. A resident worries the local grid cannot deliver power on a winter evening. Both claims can be true. They concern different hours, different places and different decisions.</p>
+<div class="prose">
+<h2>How much of Ireland’s electricity growth went to data centres?</h2>
+<p>In 2025, data centres accounted for about 23% of Ireland’s metered electricity. Their share of the <em>increase</em> since 2024 was much larger. Data centres used an additional 690 gigawatt-hours (GWh), while the national metered total rose by 1,083 GWh. Dividing the two changes gives about 64%. A headline that says “64% of Ireland’s electricity” would attach the calculation to the wrong quantity.</p>
+<p>The choice of years matters. From 2015 to 2025, data centre consumption rose by 6,423 GWh and the metered total by 8,386 GWh. The resulting share of growth is about 77%. These are comparisons of meter readings. A calculation of how much electricity the country would have used if those facilities had never opened would also need a model of what replaced them.</p>
+<h2>Compare two years</h2>
+<p>Choose a start and end year to see the change in metered demand and the data centre share of that change. The full figures are in the table. The <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">Central Statistics Office’s Table 1</a> is the source for every year.</p>
+<form id="period" hidden><label>Start year <select id="start"></select></label> <label>End year <select id="end"></select></label>
+<p><output id="comparison" aria-live="polite"></output></p></form>
+<details><summary>Annual meter readings, 2015–2025</summary><div class="table-scroll"><table id="readings"><caption>Ireland, GWh. Published totals include data centres and other metered customers.</caption><thead><tr><th scope="col">Year</th><th scope="col">Data centres</th><th scope="col">All metered use</th></tr></thead><tbody>
+<tr><th scope="row">2015</th><td>1,240</td><td>24,600</td></tr>
+<tr><th scope="row">2016</th><td>1,482</td><td>25,356</td></tr>
+<tr><th scope="row">2017</th><td>1,762</td><td>25,725</td></tr>
+<tr><th scope="row">2018</th><td>2,182</td><td>26,730</td></tr>
+<tr><th scope="row">2019</th><td>2,490</td><td>26,505</td></tr>
+<tr><th scope="row">2020</th><td>3,030</td><td>27,056</td></tr>
+<tr><th scope="row">2021</th><td>4,012</td><td>28,506</td></tr>
+<tr><th scope="row">2022</th><td>5,273</td><td>29,824</td></tr>
+<tr><th scope="row">2023</th><td>6,339</td><td>30,581</td></tr>
+<tr><th scope="row">2024</th><td>6,973</td><td>31,903</td></tr>
+<tr><th scope="row">2025</th><td>7,663</td><td>32,986</td></tr>
+</tbody></table></div></details>
+<p class="small">Calculation: change in data centre GWh divided by change in total GWh, using the published rounded totals. When other users use less electricity, this ratio can exceed 100%. When total use falls, the comparison reports the two changes separately. The series covers data centres serving many types of computing. It does not isolate electricity used for AI.</p>
+<h2>What would settle the grid question?</h2>
+<p>A 10 MW connection is a capacity figure. If a hypothetical facility drew 10 MW in every hour of a 365-day year, it would use 87.6 GWh. Drawing the same 10 MW for twelve hours each day would halve the annual energy while leaving the maximum draw unchanged. An annual meter total alone therefore cannot show how much room is left on a particular substation at its busiest hour.</p>
+<p>Ireland’s electricity regulator illustrates the distinction in its decision on new data centre connections. Its renewable requirement uses an annual measure and allows six years for delivery. System operators must also assess constraints at the proposed connection location. To evaluate an individual project, ask for the connection assessment and the timing of the renewable generation as separate records. <a href="https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/">Read the CRU decision summary.</a></p>
+<h2>Why a land-use dispute can survive planning approval</h2>
+<p>In June 2022 the Dutch government explained why its proposed national restrictions did not cover the Zeewolde project. The local planning process had already advanced. A different decision was still pending: whether the state would sell land. Conditions on the sale covered matters including cooling and using waste heat. After technical assessment, the government said it could not sell on the evidence then available. <a href="https://www.rijksoverheid.nl/actueel/nieuws/2022/06/10/kabinet-beperkt-mogelijkheid-tot-vestiging-hyperscale-datacentra" lang="nl">Read the government’s dated account (Dutch).</a></p>
+<p>For a resident assessing a heat-reuse promise, a map showing homes nearby is only a starting point. Who will buy the heat? Who will build and pay for the connection? Can the recipient use heat in summer? A signed supply agreement, a network design and a seasonal demand estimate answer different parts of that question. A promise can be technically plausible and still lack a customer.</p>
+<h2>Take three questions to a local meeting</h2>
+<ol><li><strong>Which decision is open?</strong> Record the site, authority, document date and whether the decision concerns land, planning or a grid connection. Identify the specific decision on which residents can still comment.</li>
+<li><strong>Which measurement would test the claim?</strong> For electricity, ask for annual energy, peak power and the location of the connection. For heat, ask for usable temperatures, seasonal demand and the party responsible for delivery.</li>
+<li><strong>Who has documented the objection?</strong> Compare a signed submission or hearing transcript with the developer’s response. Preserve the speaker’s stated reason. National electricity statistics cannot tell you why a particular person protested.</li></ol>
+<p class="small">Published by Hamelberg AI. This AI-assisted desk analysis uses CSO’s July 2026 release, the CRU connection decision and the Dutch government’s June 2022 record. Calculations and hypothetical examples are identified above. <a href="/contact/">Send a source update or correction.</a></p>
+</div>
+<script>
+const readings = Array.from(document.querySelectorAll('#readings tbody tr'), row =>
+  Array.from(row.cells, cell => Number(cell.textContent.replaceAll(',', '')))
+);
+const start = document.querySelector('#start');
+const end = document.querySelector('#end');
+const comparison = document.querySelector('#comparison');
+for (const [year] of readings) {
+  start.add(new Option(year, year));
+  end.add(new Option(year, year));
+}
+start.value = '2024';
+end.value = '2025';
+function compareYears() {
+  if (Number(start.value) >= Number(end.value)) {
+    comparison.textContent = 'Choose an end year later than the start year.';
+    return;
+  }
+  const [, firstCentres, firstTotal] = readings.find(([year]) => year === Number(start.value));
+  const [, lastCentres, lastTotal] = readings.find(([year]) => year === Number(end.value));
+  const centres = lastCentres - firstCentres;
+  const total = lastTotal - firstTotal;
+  const signed = value => value.toLocaleString('en-IE', {signDisplay: 'exceptZero'});
+  let result = 'Data centres: ' + signed(centres) + ' GWh. All metered use: ' + signed(total) + ' GWh.';
+  if (total > 0) result += ' Data centres accounted for ' + (100 * centres / total).toFixed(1) + '% of the net increase.';
+  comparison.textContent = result;
+}
+document.querySelector('#period').addEventListener('change', compareYears);
+compareYears();
+document.querySelector('#period').hidden = false;
+</script>
+</main><footer><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/guide/">Reading guide</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>Hamelberg AI · Published by Kedma Hamelberg · <a href="/contact/">Contact and corrections</a></div></footer></body></html>
