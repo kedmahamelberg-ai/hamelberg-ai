@@ -1,7 +1,64 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis and practical evidence notes | Hamelberg AI</title><meta name="description" content="Original explanations and worked examples about AI productivity, human control, source coverage and the limits of public evidence."><meta name="google-adsense-account" content="ca-pub-5706650912346516"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://hamelberg-ai.com/analysis/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/content.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="wordmark" href="/">Hamelberg<span> AI</span></a><nav aria-label="Site navigation"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/guide/">Reading guide</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></div></header><main id="main" class="wrap"><p class="eyebrow">Evidence notes</p><h1>Read the evidence. Keep the limits attached.</h1><p class="intro">Practical analysis for readers who want to understand what an AI result or a public dashboard can actually establish.</p><div class="prose">
-<p>These notes connect the questions behind the Observatory, The Brief and the European Security Monitor. Each follows a specific reasoning problem rather than treating a headline or chart as a conclusion. Worked examples are explicitly hypothetical; they are not findings from our projects.</p>
-<div class="panel"><h2>AI at work: productivity and control</h2><p><a href="/analysis/four-weeks-of-ai-coverage/"><strong>When 147 articles describe 140 developments</strong></a> · Compare four archived weeks of AI reporting and calculate the coverage share for your own collection.</p><p>A customer-support study gives a concrete result, but a productivity measure answers only part of the question about human benefit. Follow the distinction between measured output, distribution and control over the work.</p><a href="/analysis/ai-productivity-and-control/">Read the evidence note →</a></div>
+<p>Choose a case to explore its source material, check its calculations or apply the method to your own question.</p>
+<article class="panel"><p class="eyebrow">2 December 2026 · Infrastructure</p><h2><a href="/analysis/data-centre-electricity/">What can a community learn from a data centre’s electricity figures?</a></h2><p>Compare eleven years of Irish electricity figures and examine the separate planning and land-sale decisions in Zeewolde.</p></article>
+<article class="panel"><p class="eyebrow">23 November 2026 · Media research</p><h2><a href="/analysis/four-weeks-of-ai-coverage/">When 147 articles describe 140 developments</a></h2><p>Compare four archived weeks of AI reporting and calculate the coverage share for your own collection.</p></article>
+<div class="panel"><h2>AI at work: productivity and control</h2><p>A customer-support study gives a concrete result, but a productivity measure answers only part of the question about human benefit. Follow the distinction between measured output, distribution and control over the work.</p><a href="/analysis/ai-productivity-and-control/">Read the evidence note →</a></div>
 <div class="panel"><h2>When more sources do not mean more events</h2><p>Use a small worked example to see how duplicate reporting and missing transcripts change the denominator. Learn why a news sample cannot support a country league table or a claim about public opinion.</p><a href="/analysis/counting-sources/">Work through the counts →</a></div>
-<h2>Use the notes with the live projects</h2><p>The <a href="https://observatory.hamelberg-ai.com/">Observatory</a> provides retained reporting and its classifications. <a href="https://brief.hamelberg-ai.com/">The Brief</a> makes source-linked stories easier to read. The <a href="https://monitor.hamelberg-ai.com/">European Security Monitor</a> presents sampled security narratives. These are distinct kinds of material; their counts and labels are not interchangeable.</p><p>For a reusable way to record a claim, source, comparison and uncertainty, start with the <a href="/guide/#evidence-record">evidence record in the reading guide</a>. For publishing responsibility, AI assistance and how to flag a mistake, see <a href="/about/#editorial">our editorial approach</a>.</p><p class="small">Published 14 November 2026. These explanatory notes use AI-assisted drafting and source checking; they do not report new fieldwork or experiments.</p></div></main><footer><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/guide/">Reading guide</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>Hamelberg AI · Published by Kedma Hamelberg · <a href="/contact/">Contact and corrections</a></div></footer></body></html>
+<section aria-labelledby="sources-heading" id="weekly-sources" class="panel">
+<p class="eyebrow">Weekly source mix</p><h2 id="sources-heading">Who supplied the week’s AI reporting?</h2>
+<p id="source-period">Observatory week 2026-W48, 23–29 November 2026 · revision 2.</p>
+<p id="source-mix">108 publications supplied 153 article records. The three most frequent publications supplied 26 (17.0%). At the other end, 90 publications appeared just once.</p>
+<ol id="source-leaders">
+<li>London School of Business and Research (LSBR) — 11 articles</li>
+<li>La Presse — 9 articles</li>
+<li>The Globe and Mail — 6 articles</li>
+</ol>
+<p>For this November edition, giving each publication one vote would give the three leaders 3 of 108 votes, or 2.8%. Giving each article one vote gives those same publishers 17.0%. The first weighting helps answer “How many outlets picked up the subject?” The second helps answer “What would a reader encounter in this collection?” Neither measures the readership of the outlets.</p>
+<p><a href="https://github.com/kedmahamelberg-ai/ai-empowerment-observatory/blob/4f9d8a8af6a3ff07c453d5d2f633c821703fcbb6/data/releases/weekly/2026-W48.json">Inspect the November edition</a> or <a href="https://observatory.hamelberg-ai.com/data/releases/current.json">open the latest weekly data</a>. The comparison below reads the newest published release on demand.</p>
+<button type="button" id="load-week" hidden>Compare with the latest release</button>
+<div id="latest-week" aria-live="polite"></div>
+<script>
+const weekButton = document.querySelector('#load-week');
+const weekOutput = document.querySelector('#latest-week');
+const releaseURL = 'https://observatory.hamelberg-ai.com/data/releases/current.json';
+weekButton.hidden = false;
+weekButton.addEventListener('click', async () => {
+  weekButton.disabled = true;
+  weekOutput.textContent = 'Reading the latest Observatory release…';
+  try {
+    const response = await fetch(releaseURL, {credentials: 'omit', signal: AbortSignal.timeout(20000)});
+    if (!response.ok) throw new Error('Release unavailable');
+    const release = await response.json();
+    const publications = release.sources?.publications;
+    if (release.release_type !== 'weekly' || !/^\d{4}-W\d{2}$/.test(release.release_id) ||
+        !Number.isInteger(release.revision) || !Array.isArray(publications) || !publications.length ||
+        !publications.every(row => typeof row.publisher === 'string' && Number.isSafeInteger(row.articles) && row.articles > 0)) {
+      throw new Error('Unrecognised release');
+    }
+    const ordered = [...publications].sort((a, b) => b.articles - a.articles || a.publisher.localeCompare(b.publisher));
+    const total = ordered.reduce((sum, row) => sum + row.articles, 0);
+    const top = ordered.slice(0, 3);
+    const topArticles = top.reduce((sum, row) => sum + row.articles, 0);
+    const once = ordered.filter(row => row.articles === 1).length;
+    const summary = document.createElement('p');
+    summary.textContent = release.release_id + ', revision ' + release.revision + ' · ' + total + ' articles from ' +
+      ordered.length + ' publications. The leading ' + top.length + ' supplied ' + topArticles + ' (' +
+      (100 * topArticles / total).toFixed(1) + '%). ' + once + ' publications appeared once.';
+    const list = document.createElement('ol');
+    for (const row of top) {
+      const item = document.createElement('li');
+      item.textContent = row.publisher + ' — ' + row.articles;
+      list.append(item);
+    }
+    weekOutput.replaceChildren(summary, list);
+  } catch {
+    weekOutput.textContent = 'The latest release could not be read. The November comparison and its source are available above.';
+  } finally {
+    weekButton.disabled = false;
+  }
+});
+</script>
+</section>
+<h2>Use the notes with the live projects</h2><p>The <a href="https://observatory.hamelberg-ai.com/">Observatory</a> provides retained reporting and its classifications. <a href="https://brief.hamelberg-ai.com/">The Brief</a> makes source-linked stories easier to read. The <a href="https://monitor.hamelberg-ai.com/">European Security Monitor</a> presents sampled security narratives. These are distinct kinds of material; their counts and labels are not interchangeable.</p><p>For a reusable way to record a claim, source, comparison and uncertainty, start with the <a href="/guide/#evidence-record">evidence record in the reading guide</a>. For publishing responsibility, AI assistance and how to flag a mistake, see <a href="/about/#editorial">our editorial approach</a>.</p><p class="small">Index updated 2 December 2026. Each note identifies its sources and method.</p></div></main><footer><div class="wrap"><nav aria-label="Footer"><a href="/">Home</a><a href="/analysis/">Analysis</a><a href="/guide/">Reading guide</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>Hamelberg AI · Published by Kedma Hamelberg · <a href="/contact/">Contact and corrections</a></div></footer></body></html>
