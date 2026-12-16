@@ -4,7 +4,7 @@ The public home for Kedma Hamelberg’s applied AI research, evidence-led analys
 
 ## Contribution
 
-This site connects the AI Empowerment Observatory, The Brief and European Security Monitor: projects that translate complex AI developments into inspectable evidence, careful interpretation and usable public knowledge.
+This site connects the AI Empowerment Observatory, The Brief and European AI Security Monitor: projects that translate complex AI developments into inspectable evidence, careful interpretation and usable public knowledge.
 
 **AI as methodology:** the portfolio develops auditable workflows that combine computational analysis, human judgment and transparent source practice.
 
